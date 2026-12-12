@@ -2,10 +2,10 @@ import React from "react";
 import { useLanguage } from "../context/LanguageContext";
 
 const IMAGES = [
-  { src: "/assets/images/cons.JPG", alt: "Consultorio" },
-  { src: "/assets/images/cons2.JPG", alt: "Consultorio interior" },
-  { src: "/assets/images/cons-outside2.JPG", alt: "Consultorio exterior" },
-  { src: "/assets/images/dr2.JPG", alt: "Dr. Tabares" },
+  "/assets/images/cons.JPG",
+  "/assets/images/cons2.JPG",
+  "/assets/images/cons-outside2.JPG",
+  "/assets/images/dr2.JPG",
 ];
 
 const Gallery = () => {
@@ -26,7 +26,7 @@ const Gallery = () => {
 
         {/* Image grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
-          {IMAGES.map((image, index) => (
+          {IMAGES.map((src, index) => (
             <div
               key={index}
               className={`rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 ${
@@ -34,8 +34,8 @@ const Gallery = () => {
               }`}
             >
               <img
-                src={image.src}
-                alt={image.alt}
+                src={src}
+                alt={t.gallery.alts[index]}
                 className={`w-full object-cover ${
                   index === 0 ? "h-64 sm:h-full" : "h-64"
                 }`}

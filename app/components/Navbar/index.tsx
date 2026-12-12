@@ -1,11 +1,45 @@
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
+import { LANGUAGES } from "../../i18n/translations";
 
 const NAV_LINKS = ["home", "services", "about", "gallery", "contact"] as const;
 
+const LanguageSwitcher = ({ className }: { className: string }) => {
+  const { lang, t } = useLanguage();
+
+  return (
+    <div
+      role="group"
+      aria-label={t.nav.language}
+      className={`flex items-center gap-1 font-medium border border-slate-200 rounded-full ${className}`}
+    >
+      {LANGUAGES.map((code, index) => (
+        <React.Fragment key={code}>
+          {index > 0 && <span className="text-slate-300">|</span>}
+          <Link
+            href="/"
+            locale={code}
+            scroll={false}
+            hrefLang={code}
+            aria-current={code === lang ? "true" : undefined}
+            className={
+              code === lang
+                ? "text-teal-600 font-bold"
+                : "text-slate-400 hover:text-teal-600 transition-colors"
+            }
+          >
+            {code.toUpperCase()}
+          </Link>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
+
 const Navbar = () => {
-  const { lang, t, toggleLanguage } = useLanguage();
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -56,19 +90,7 @@ const Navbar = () => {
               </button>
             ))}
 
-            {/* Language toggle */}
-            <button
-              onClick={toggleLanguage}
-              className="flex items-center gap-1 text-sm font-medium border border-slate-200 rounded-full px-3 py-1 hover:border-teal-500 transition-colors"
-            >
-              <span className={lang === "es" ? "text-teal-600 font-bold" : "text-slate-400"}>
-                ES
-              </span>
-              <span className="text-slate-300">|</span>
-              <span className={lang === "en" ? "text-teal-600 font-bold" : "text-slate-400"}>
-                EN
-              </span>
-            </button>
+            <LanguageSwitcher className="text-sm px-3 py-1" />
 
             {/* CTA */}
             <a
@@ -84,12 +106,7 @@ const Navbar = () => {
 
           {/* Mobile menu button */}
           <div className="flex items-center gap-3 md:hidden">
-            <button
-              onClick={toggleLanguage}
-              className="text-xs font-medium border border-slate-200 rounded-full px-2 py-1"
-            >
-              {lang === "es" ? "EN" : "ES"}
-            </button>
+            <LanguageSwitcher className="text-xs px-2 py-1" />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-slate-800 p-2"
