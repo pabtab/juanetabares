@@ -1,6 +1,5 @@
 {
-  "name": "Consultorio Odontologico Juan E Tabares",
-  "version": 2,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "alias": ["juanetabares.com", "www.juanetabares.com"],
   "env": {
     "NODE_ENV": "production"
